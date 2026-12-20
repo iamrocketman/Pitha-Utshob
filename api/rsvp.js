@@ -7,22 +7,22 @@ export async function POST(request) {
   let body;
   try {
     const raw = await request.text();
-    if (raw.length > 2000) return reply(413, { error: 'Too much text.' });
+    if (raw.length > 2000) return reply(413, { error: 'লেখা অনেক বেশি হয়ে গেছে।' });
     body = JSON.parse(raw);
   } catch {
-    return reply(400, { error: 'Please check the form and try again.' });
+    return reply(400, { error: 'ফর্মটি দেখে আবার চেষ্টা করুন।' });
   }
-  if (!body || typeof body !== 'object') return reply(400, { error: 'Please check the form and try again.' });
+  if (!body || typeof body !== 'object') return reply(400, { error: 'ফর্মটি দেখে আবার চেষ্টা করুন।' });
 
   // Hidden field that only bots fill in
   if (body.website) return reply(200, { ok: true });
 
   const name = String(body.name ?? '').replace(/\s+/g, ' ').trim();
-  const whatsapp = String(body.whatsapp ?? '').replace(/[\s()-]/g, '').replace(/^\+?88/, '');
+  const whatsapp = String(body.whatsapp ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s()-]/g, '').replace(/^\+?88/, '');
   const guests = Number(body.guests);
-  if (!name || name.length > 100) return reply(400, { error: 'Please enter your full name.' });
-  if (!/^01\d{9}$/.test(whatsapp)) return reply(400, { error: 'Please enter an 11-digit WhatsApp number starting with 01.' });
-  if (!Number.isInteger(guests) || guests < 1 || guests > 5) return reply(400, { error: 'Guests must be between 1 and 5.' });
+  if (!name || name.length > 100) return reply(400, { error: 'আপনার নাম লিখুন।' });
+  if (!/^01\d{9}$/.test(whatsapp)) return reply(400, { error: '০১ দিয়ে শুরু ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর লিখুন।' });
+  if (!Number.isInteger(guests) || guests < 1 || guests > 5) return reply(400, { error: '১ থেকে ৫ জনের মধ্যে বেছে নিন।' });
 
   try {
     const sql = neon(process.env.DATABASE_URL);
