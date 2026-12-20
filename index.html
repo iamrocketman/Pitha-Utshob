@@ -76,8 +76,6 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 .thread i{position:absolute;inset:0;transform:translateX(-100%);background:repeating-linear-gradient(90deg,var(--red) 0 14px,#0000 14px 22px) 0 5px/100% 4px no-repeat}
 .thread svg{position:absolute;right:0;top:1px;width:70px;height:12px;color:var(--navy);stroke:var(--cream);stroke-width:1;overflow:visible}
 .plain{border:0;background:none;color:inherit;font:600 15px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 8px;cursor:pointer}
-#calm{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy)}
-.parting #calm{display:none}
 
 /* music */
 .music{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:52px;height:52px;padding:0;border:2px dashed var(--yellow);border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px var(--navy);color:var(--yellow);cursor:pointer}
@@ -275,7 +273,6 @@ footer img{display:block;width:190px;height:auto}
 <svg class="crest" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#FFBB00" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"/><circle cx="100" cy="100" r="82" fill="#F7F0DF"/><circle cx="100" cy="100" r="75" fill="none" stroke="#ED2929" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/><svg x="38" y="36" width="124" height="124"><use href="#bhapa"/></svg></svg>
 <span lang="bn">স্বাগতম</span><strong>Pitha Utshob</strong><span class="btn">Tap to open</span>
 </button>
-<button type="button" class="plain" id="calm" hidden>Open without motion</button>
 </dialog>
 <script>if (document.getElementById('cover').showModal) { document.getElementById('cover').showModal(); document.documentElement.classList.add('covered'); }</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -506,8 +503,6 @@ scrolled();
 
 function motion(on) { root.classList.toggle('js', on); $('still').textContent = on ? 'Stop motion' : 'Play motion'; }
 $('still').addEventListener('click', () => motion(!root.classList.contains('js')));
-$('calm').hidden = !calm.matches;
-$('calm').addEventListener('click', () => { motion(false); part(); });
 const dish = document.querySelector('.dish');
 if (matchMedia('(pointer: fine)').matches && !calm.matches) document.querySelector('.hero').addEventListener('pointermove', e => {
   dish.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(2));
