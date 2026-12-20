@@ -10,9 +10,9 @@ export async function POST(request) {
     if (raw.length > 2000) return reply(413, { error: 'লেখা অনেক বেশি হয়ে গেছে।' });
     body = JSON.parse(raw);
   } catch {
-    return reply(400, { error: 'ফর্মটি দেখে আবার চেষ্টা করুন।' });
+    return reply(400, { error: 'Form-টি দেখে আবার চেষ্টা করুন।' });
   }
-  if (!body || typeof body !== 'object') return reply(400, { error: 'ফর্মটি দেখে আবার চেষ্টা করুন।' });
+  if (!body || typeof body !== 'object') return reply(400, { error: 'Form-টি দেখে আবার চেষ্টা করুন।' });
 
   // Hidden field that only bots fill in
   if (body.website) return reply(200, { ok: true });
@@ -21,7 +21,7 @@ export async function POST(request) {
   const whatsapp = String(body.whatsapp ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s()-]/g, '').replace(/^\+?88/, '');
   const guests = Number(body.guests);
   if (!name || name.length > 100) return reply(400, { error: 'আপনার নাম লিখুন।' });
-  if (!/^01\d{9}$/.test(whatsapp)) return reply(400, { error: '০১ দিয়ে শুরু ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর লিখুন।' });
+  if (!/^01\d{9}$/.test(whatsapp)) return reply(400, { error: '০১ দিয়ে শুরু ১১ সংখ্যার WhatsApp নম্বর লিখুন।' });
   if (!Number.isInteger(guests) || guests < 1 || guests > 5) return reply(400, { error: '১ থেকে ৫ জনের মধ্যে বেছে নিন।' });
 
   try {
