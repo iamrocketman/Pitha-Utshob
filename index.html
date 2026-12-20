@@ -39,18 +39,21 @@ h2{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing
 .hero .in{position:relative}
 nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px}
 nav img{display:block;width:clamp(150px,20vw,196px);height:auto}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding-block:24px 56px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding-block:24px 56px;min-height:min(calc(100svh - 110px),720px)}
 .hero [lang=bn]{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.3;color:var(--yellow)}
 h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spacing:-.035em}
-.lede{max-width:38ch;margin-top:20px;font-size:18px}
+.lede{max-width:38ch;text-wrap:pretty;margin-top:20px;font-size:18px}
 .when{margin-top:26px;font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.35}
 .when small{display:block;margin-top:4px;font-size:16px;font-weight:500}
 .map{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow);font-weight:700;text-underline-offset:5px;text-decoration-style:dashed;text-decoration-thickness:2px}
 .map:hover{color:var(--cream)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.plate{display:block;width:100%;max-width:none}
-@media(prefers-reduced-motion:no-preference){#petals{animation:turn 200s linear infinite;transform-origin:300px 300px}}
-@keyframes turn{to{transform:rotate(360deg)}}
+.dish{position:relative;width:100%;aspect-ratio:1}
+.dish>*{position:absolute;inset:0;width:100%;height:100%}
+.pi{position:absolute;left:calc(var(--x)/6*1%);top:calc(var(--y)/6*1%);width:calc(var(--w)/6*1%);height:calc(var(--w)/6*1%)}
+.steam{overflow:visible;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 7}
+.food .steam{position:absolute;left:43.5%;top:25%;width:12%;stroke:#C9BFA6}
+.ln{display:inline-block;overflow:clip;padding:.1em .06em .06em 0;margin:-.1em 0 -.06em}.ln>span{display:inline-block}
 
 .nb,.plan .nb{display:inline;white-space:nowrap;margin:0}
 
@@ -63,8 +66,12 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 64px;padding-block:clamp(52px,7vw,92px)}
 .about p{font-size:18px;max-width:58ch}
 
+/* stove scene */
+.scene{display:block;width:100%;height:clamp(200px,40vw,620px)}
+.steam.big{--step:-46;stroke:#fff;stroke-width:6;stroke-dasharray:13 10}
+
 /* menu */
-.menu{padding-bottom:clamp(56px,7vw,96px)}
+.menu{padding-block:clamp(52px,7vw,92px)}
 .menu>.in>p{margin-top:12px;color:var(--soft);font-size:18px}
 #pithas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:36px}
 .arch{position:relative;display:block;width:100%;aspect-ratio:1/1.02;border-radius:999px 999px 10px 10px;background:var(--c)}
@@ -75,13 +82,18 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 #pithas p{margin-top:4px;color:var(--soft);max-width:32ch}
 .tea{position:relative;display:flex;align-items:center;gap:28px;margin-top:44px;padding:24px clamp(28px,5vw,60px);border-radius:14px;background:var(--navy);color:var(--cream)}
 .tea::after{border-color:var(--yellow);border-radius:8px}
-.tea svg{flex:none;width:112px;height:112px}
+.arch .steam{inset:8% auto auto 41%;width:18%;height:auto}
+.cup{position:relative;flex:none;width:112px;height:112px}.cup>svg{display:block;width:100%;height:100%}
+.cup .steam{position:absolute;left:30%;top:2%;width:36%;height:34%;stroke:var(--yellow)}
+.more{display:flex;gap:18px;margin-left:auto}
 .tea h3{font-size:24px;font-weight:800}
 
 /* schedule */
 .plan{background:var(--panel);padding-block:clamp(52px,7vw,88px)}
 .plan .in>p{margin-top:12px;color:var(--soft)}
-.plan ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+.plan ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.track{position:relative;margin-top:40px}
+.needle{position:absolute;top:6px;right:0;width:70px;height:12px;color:var(--text)}
 .plan li{position:relative;padding:38px 22px 0 0}
 .plan li::before{content:"";position:absolute;top:10px;left:0;right:0;border-top:4px dashed var(--c)}
 .plan li::after{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px var(--panel)}
@@ -90,8 +102,12 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 .plan span{display:block;margin-top:4px;color:var(--soft)}
 
 /* rsvp */
+.garland{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding-inline:10px;pointer-events:none}
+.strand{display:grid;justify-items:center;transform-origin:50% 0}
+.strand svg{width:30px;height:30px;margin-bottom:-5px;color:var(--c)}
+.bit{position:fixed;z-index:6;width:22px;height:30px;pointer-events:none}
 .rsvp{position:relative;background:var(--navy);color:var(--cream)}
-.rsvp .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 64px;align-items:center;padding-block:clamp(56px,7vw,96px)}
+.rsvp .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 64px;align-items:center;padding-block:210px clamp(56px,7vw,96px)}
 .rsvp .in>div>p{margin-top:14px;max-width:36ch;font-size:18px}
 form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;padding:38px clamp(26px,4vw,42px);border-radius:14px;background:var(--panel);color:var(--text)}
 form::before{content:"";position:absolute;inset:10px;border:3px dashed var(--red);border-radius:8px;pointer-events:none}
@@ -107,25 +123,96 @@ form .btn{width:100%}
 #msg{font-weight:600}#msg:empty{display:none}#msg.bad{color:var(--err)}
 
 footer{background:var(--navy);color:var(--cream)}
-footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:32px}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:32px 92px}
 footer img{display:block;width:190px;height:auto}
 
 @media(max-width:800px){
+.more{display:none}
+.scene{height:60vw}
 .split,.about,.rsvp .in{grid-template-columns:minmax(0,1fr)}
-.split{gap:0;padding-block:34px 20px}
-.plate{width:112%;margin:10px -6% -6%}
+.split{gap:0;padding-block:34px 20px;min-height:0}
+.dish{width:112%;margin:10px -6% -4%}
 #pithas{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
 #pithas h3,#pithas h3 span{font-size:19px}
 .arch::after{inset:8px}
+.rsvp .in{padding-top:140px}.strand svg{width:20px;height:20px;margin-bottom:-4px}.strand:nth-child(even){display:none}
+.needle{top:auto;bottom:24px;right:auto;left:-23px;transform:rotate(90deg)}
 .plan ol{grid-template-columns:minmax(0,1fr)}
 .plan li{padding:0 0 30px 46px}
 .plan li::before{top:4px;bottom:0;left:10px;right:auto;border-top:0;border-left:4px dashed var(--c)}
 .plan li:last-child{padding-bottom:0}
 }
-@media(max-width:420px){.acts{gap:8px}.acts .btn{flex:1 1 auto;padding-inline:14px;font-size:15px}.tea{gap:16px;padding-inline:24px}.tea svg{width:78px;height:78px}}
+@media(max-width:420px){.acts{gap:8px}.acts .btn{flex:1 1 auto;padding-inline:14px;font-size:15px}.tea{gap:16px;padding-inline:24px}.cup{width:78px;height:78px}}
+
+/* ---- motion: only with JavaScript and when the visitor has not asked for less movement ---- */
+@property --sew{syntax:"<angle>";inherits:false;initial-value:360deg}
+@media(prefers-reduced-motion:no-preference){
+.js .scope:not(.live) *,.js .scope:not(.live) *::before,.js .scope:not(.live) *::after{animation-play-state:paused!important}
+/* opening */
+.js .hero [lang=bn]{animation:wipe .8s .1s both cubic-bezier(.2,.8,.2,1)}
+.js .ln>span{animation:rise .8s .25s both cubic-bezier(.2,.9,.2,1)}.js .ln+.ln>span{animation-delay:.38s}
+.js .platter{animation:serve .9s .1s both cubic-bezier(.2,1.2,.3,1)}
+.js .ring{animation:turn 160s linear infinite}
+.js .ring>circle{animation:fade 1s .9s both}
+.js .pt{transform-box:fill-box;transform-origin:50% 100%;animation:bloom .6s calc(.5s + var(--i)*45ms) both cubic-bezier(.2,1.6,.4,1)}
+.js .pi{animation:drop .7s calc(.9s + var(--i)*.16s) both cubic-bezier(.3,1.35,.5,1),bob 3.6s calc(2.8s + var(--i)*.35s) infinite ease-in-out}
+.js .food{translate:calc(var(--mx,0)*9px) calc(var(--my,0)*9px);transition:translate .4s ease-out}
+.js .ring{translate:calc(var(--mx,0)*-12px) calc(var(--my,0)*-12px);transition:translate .5s ease-out}
+.js .playing .pi{animation:dance .56s calc(var(--i)*-.14s) infinite ease-in-out}
+/* steam */
+.js .steam path{animation:steam 1.5s linear infinite}
+.js .food .steam{animation:fade 1s 2.4s both}
+/* stove scene */
+.js .halo{transform-box:fill-box;transform-origin:50% 50%;animation:turn 60s linear infinite}.js .halo.back{animation-direction:reverse;animation-duration:90s}
+.js .fire path{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s infinite alternate ease-in-out}
+.js .fire path:nth-child(2){animation-duration:.38s}.js .fire path:nth-child(3){animation-duration:.62s}.js .fire path:nth-child(4){animation-duration:.44s}
+.js .who{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s calc(var(--i)*-.7s) infinite ease-in-out}
+.js .palm{transform-origin:152px 118px;animation:sway 5s infinite ease-in-out}
+.js .drip{animation:drip 2.2s infinite ease-in}
+.js .birds{animation:fly 26s linear infinite}
+.js .glow{animation:glow 2.6s infinite ease-in-out}
+/* arches sew themselves, then the pitha pops in */
+.js .arch::after,.js .tea::after,.js form::before{-webkit-mask:conic-gradient(from 180deg,#000 var(--sew),#0000 0);mask:conic-gradient(from 180deg,#000 var(--sew),#0000 0);transition:--sew 1.5s .15s cubic-bezier(.4,0,.3,1)}
+.js .see:not(.seen) .arch::after,.js .tea.see:not(.seen)::after,.js form.see:not(.seen)::before{--sew:0deg}
+.js .arch>svg:first-child{transition:scale .7s .25s cubic-bezier(.3,1.7,.5,1),rotate .7s .25s cubic-bezier(.3,1.5,.5,1)}
+.js .see:not(.seen) .arch>svg:first-child{scale:.35;rotate:-28deg}
+.js .seen .arch:hover>svg:first-child{scale:1.1;rotate:7deg;transition-delay:0s}
+/* the needle sews the schedule */
+.js .plan li::before{transition:clip-path .9s calc(var(--n)*.9s) linear;clip-path:inset(-4px 0 -4px 0)}
+.js .plan li::after{transition:scale .45s calc(var(--n)*.9s) cubic-bezier(.3,1.9,.5,1)}
+.js .track:not(.seen) li::before{clip-path:inset(-4px 100% -4px 0)}
+.js .track:not(.seen) li::after{scale:0}
+.js .needle{animation:sew 2.7s linear both paused}.js .live .seen .needle{animation-play-state:running}
+/* marigolds */
+.js .strand{animation:sway 3.4s calc(var(--i)*-.45s) infinite ease-in-out}
+.js .music.on::after{content:"";position:absolute;inset:-6px;border:2px solid var(--yellow);border-radius:50%;animation:pulse 1.12s infinite ease-out}
+@media(max-width:800px){
+.js .track:not(.seen) li::before{clip-path:inset(0 -4px 100% -4px)}
+.js .plan li::before{clip-path:inset(0 -4px 0 -4px)}
+.js .needle{animation-name:sewdown}
+}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
+@keyframes serve{from{transform:scale(0) rotate(-60deg)}}
+@keyframes bloom{from{transform:scale(0)}}
+@keyframes drop{from{transform:translateY(-140%) rotate(-25deg);opacity:0}40%{opacity:1}}
+@keyframes bob{50%{transform:translateY(-3.5%)}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9%) rotate(4deg)}}
+@keyframes steam{to{stroke-dashoffset:var(--step,-32)}}
+@keyframes flicker{from{transform:scaleY(.72) skewX(-5deg)}to{transform:scaleY(1.12) skewX(5deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes drip{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+@keyframes fly{from{transform:translateX(-140px)}to{transform:translate(1260px,-40px)}}
+@keyframes glow{50%{opacity:.72}}
+@keyframes sew{from{right:calc(100% - 70px)}to{right:0}}
+@keyframes sewdown{from{bottom:calc(100% - 40px)}to{bottom:24px}}
+@keyframes pulse{from{opacity:.9}to{transform:scale(1.45);opacity:0}}
 </style>
 </head>
 <body>
+<script>if (window.IntersectionObserver) document.documentElement.classList.add('js')</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <pattern id="kb" width="60" height="30" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="2.6" stroke-dasharray="5 3"><path d="M0 15 15 3 30 15 15 27Z" stroke="#ED2929"/><path d="M30 15 45 3 60 15 45 27Z" stroke="#FFBB00"/></g><circle cx="15" cy="15" r="3.6" fill="#22B82B"/><circle cx="45" cy="15" r="3.6" fill="#008EF8"/></pattern>
@@ -170,7 +257,8 @@ footer img{display:block;width:190px;height:auto}
 <path d="M26 78c0-30 34-50 76-50s74 20 74 50-32 42-74 42-76-12-76-42Z" fill="#8F4A15"/><path d="M26 72c0-28 34-46 76-46s74 18 74 46-32 38-74 38-76-10-76-38Z" fill="#CC7C2B"/>
 <path d="M50 60c10-14 28-21 48-22" fill="none" stroke="#F0B465" stroke-width="8" stroke-linecap="round"/><path d="M40 78c12 14 34 20 62 20s48-6 60-20" fill="none" stroke="#FBD9A0" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/></symbol>
 
-<symbol id="cha" viewBox="0 0 120 120"><ellipse cx="58" cy="106" rx="46" ry="9" fill="#F7F0DF"/><path d="M84 58c24-4 24 30-5 27" fill="none" stroke="#F7F0DF" stroke-width="7"/><path d="M26 46h62l-7 56H33Z" fill="#F7F0DF"/><path d="M32 54h50l-5 43H37Z" fill="#C0692B"/><path d="M70 54h12l-5 43h-9Z" fill="#9A4E1B"/><path d="M44 36c-8-9 8-14 0-25M60 36c-8-9 8-14 0-25M76 36c-8-9 8-14 0-25" fill="none" stroke="#FFBB00" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/></symbol>
+<symbol id="cha" viewBox="0 0 120 120"><ellipse cx="58" cy="106" rx="46" ry="9" fill="#F7F0DF"/><path d="M84 58c24-4 24 30-5 27" fill="none" stroke="#F7F0DF" stroke-width="7"/><path d="M26 46h62l-7 56H33Z" fill="#F7F0DF"/><path d="M32 54h50l-5 43H37Z" fill="#C0692B"/><path d="M70 54h12l-5 43h-9Z" fill="#9A4E1B"/></symbol>
+<symbol id="genda" viewBox="0 0 40 40"><path d="M20 1c4 0 5 3 8 4s6 0 8 4 0 5 1 8 3 5 2 8-4 4-6 7-2 6-6 7-5-1-8-1-6 2-9 0-2-5-4-8-6-4-6-8 3-5 3-8 0-6 3-8 5-1 8-3 3-2 6-2Z" fill="currentColor"/><circle cx="20" cy="20" r="12" fill="none" stroke="#00000030" stroke-width="3" stroke-dasharray="5 3"/><circle cx="20" cy="20" r="6" fill="#00000026"/></symbol>
 </defs>
 </svg>
 
@@ -181,24 +269,25 @@ footer img{display:block;width:190px;height:auto}
 <div class="split">
 <div>
 <p lang="bn">পিঠা উৎসব</p>
-<h1>Pitha Utshob</h1>
+<h1><span class="ln"><span>Pitha</span></span> <span class="ln"><span>Utshob</span></span></h1>
 <p class="lede">An evening of handmade winter pitha, warm company and stitched-together stories, hosted by HDNB.</p>
 <p class="when">26 January, <span class="nb">4:00 to 7:00 PM</span><small id="venue">Human Development Network Bangladesh (HDNB)</small></p>
 <a class="map" href="https://share.google/HJhecE8sgoBONEP78" target="_blank" rel="noopener">Open in Google Maps</a>
 <div class="acts"><a class="btn" href="#rsvp">Save your seat</a><button class="btn line" id="cal" type="button">Add to calendar</button></div>
 </div>
-<svg class="plate" viewBox="0 0 600 600" role="img" aria-label="A plate of six kinds of pitha, ringed with embroidered petals">
-<g id="petals"></g>
-<circle cx="306" cy="312" r="206" fill="#0E1833"/>
-<circle cx="300" cy="300" r="206" fill="#F7F0DF"/><circle cx="300" cy="300" r="196" fill="none" stroke="#ED2929" stroke-width="5" stroke-dasharray="13 8" stroke-linecap="round"/>
-<circle cx="300" cy="300" r="178" fill="#EADFC6"/><circle cx="303" cy="304" r="174" fill="#FFFAF0"/>
-<use href="#chitoi" x="148" y="158" width="168" height="168"/>
-<use href="#patishapta" x="286" y="146" width="172" height="172"/>
-<use href="#jhal" x="318" y="268" width="146" height="146"/>
-<use href="#puli" x="136" y="290" width="140" height="140"/>
-<use href="#teler" x="236" y="318" width="142" height="142"/>
-<use href="#bhapa" x="226" y="216" width="146" height="146"/>
-</svg>
+<div class="dish" role="img" aria-label="A plate of six kinds of pitha, ringed with embroidered petals">
+<svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="292" fill="none" stroke="#FFBB00" stroke-width="4" stroke-dasharray="11 8" stroke-linecap="round"/><g id="petals"></g></svg>
+<svg class="platter" viewBox="0 0 600 600" aria-hidden="true"><circle cx="306" cy="314" r="206" fill="#0E1833"/><circle cx="300" cy="300" r="206" fill="#F7F0DF"/><circle cx="300" cy="300" r="196" fill="none" stroke="#ED2929" stroke-width="5" stroke-dasharray="13 8" stroke-linecap="round"/><circle cx="300" cy="300" r="178" fill="#EADFC6"/><circle cx="303" cy="304" r="174" fill="#FFFAF0"/></svg>
+<div class="food">
+<svg class="pi" style="--x:148;--y:158;--w:168;--i:0" aria-hidden="true"><use href="#chitoi"/></svg>
+<svg class="pi" style="--x:286;--y:146;--w:172;--i:1" aria-hidden="true"><use href="#patishapta"/></svg>
+<svg class="pi" style="--x:318;--y:268;--w:146;--i:2" aria-hidden="true"><use href="#jhal"/></svg>
+<svg class="pi" style="--x:136;--y:290;--w:140;--i:3" aria-hidden="true"><use href="#puli"/></svg>
+<svg class="pi" style="--x:236;--y:318;--w:142;--i:4" aria-hidden="true"><use href="#teler"/></svg>
+<svg class="pi" style="--x:226;--y:216;--w:146;--i:5" aria-hidden="true"><use href="#bhapa"/></svg>
+<svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg>
+</div>
+</div>
 </div>
 </div>
 </header>
@@ -210,33 +299,54 @@ footer img{display:block;width:190px;height:auto}
 <div><p>Every winter, kitchens across Bangladesh fill with the smell of rice flour, khejur gur and coconut. Pitha Utshob brings that tradition to one table. Eat pitha made by hand, meet the people behind HDNB, and spend an evening that feels like home.</p></div>
 </div></section>
 
+<section class="gather"><svg class="scene" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Four friends gathered around a clay stove at sunset while pitha steams on top">
+<rect width="1200" height="480" fill="#FFBB00"/>
+<g class="sun"><circle cx="600" cy="222" r="128" fill="#ED2929"/><circle cx="600" cy="222" r="114" fill="none" stroke="#FFBB00" stroke-width="4" stroke-dasharray="11 8" stroke-linecap="round"/><circle class="halo" cx="600" cy="222" r="152" fill="none" stroke="#ED2929" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round"/><circle class="halo back" cx="600" cy="222" r="174" fill="none" stroke="#ED2929" stroke-width="5" stroke-dasharray="20 14" stroke-linecap="round"/></g>
+<g class="birds" fill="none" stroke="#1B2A4E" stroke-width="4" stroke-linecap="round"><path d="M0 92q12-14 22 0q12-14 22 0"/><path d="M58 70q10-12 18 0q10-12 18 0"/><path d="M70 112q10-12 18 0q10-12 18 0"/></g>
+<path d="M0 316C180 276 330 296 520 306S900 280 1200 312V480H0Z" fill="#22B82B"/>
+<path d="M0 334C180 294 330 314 520 324S900 298 1200 330" fill="none" stroke="#F7F0DF" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/>
+<g fill="#1B2A4E"><path d="M142 410c8-90 8-190 4-290h14c2 100 8 200 22 290z"/><g class="palm"><path d="M152 118q-52 -8 -104 26q44 -14 104 -26z"/><path d="M152 118q-46 -60 -92 -26q38 -14 92 26z"/><path d="M152 118q-25 -96 -50 -62q17 -14 50 62z"/><path d="M152 118q25 -96 50 -62q-17 -14 -50 62z"/><path d="M152 118q48 -60 96 -26q-40 -14 -96 26z"/><path d="M152 118q53 -6 106 28q-45 -14 -106 -28z"/><path d="M152 118q-35 32 -70 66q27 -14 70 -66z"/><path d="M152 118q36 32 72 66q-28 -14 -72 -66z"/></g></g>
+<path d="M150 170h14M149 200h16M149 230h18M148 260h20M148 290h22M147 320h24" stroke="#FFBB00" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M160 158l26 12" stroke="#7C3F12" stroke-width="5"/><path d="M178 172h30l-4 8c14 10 10 32-11 32s-25-22-11-32z" fill="#B1641F"/><path d="M180 190h26" stroke="#FBD9A0" stroke-width="3" stroke-dasharray="5 4"/><circle class="drip" cx="187" cy="168" r="4" fill="#fff"/>
+<g><path d="M960 400V300h170v100z" fill="#1B2A4E"/><path d="M930 308l60-78h110l60 78z" fill="#C0692B"/><path d="M950 296h190M968 272h154M986 250h118" stroke="#FBD9A0" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/><path d="M1060 400v-58a20 20 0 0 1 40 0v58z" fill="#FFBB00" class="glow"/><rect x="986" y="330" width="40" height="32" rx="4" fill="#FFBB00" class="glow"/></g>
+<g class="who" style="--i:0"><path d="M290 404v-56a40 40 0 0 1 80 0v56z" fill="#008EF8"/><circle cx="330" cy="262" r="38" fill="#ED2929"/><path d="M300 394v-46a30 30 0 0 1 60 0v46" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".8"/></g><g class="who" style="--i:1"><path d="M396 404v-56a40 40 0 0 1 80 0v56z" fill="#FFBB00"/><circle cx="436" cy="262" r="38" fill="#22B82B"/><path d="M406 394v-46a30 30 0 0 1 60 0v46" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".8"/></g><g class="who" style="--i:2"><path d="M724 404v-56a40 40 0 0 1 80 0v56z" fill="#FFBB00"/><circle cx="764" cy="262" r="38" fill="#ED2929"/><path d="M734 394v-46a30 30 0 0 1 60 0v46" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".8"/></g><g class="who" style="--i:3"><path d="M830 404v-56a40 40 0 0 1 80 0v56z" fill="#008EF8"/><circle cx="870" cy="262" r="38" fill="#22B82B"/><path d="M840 394v-46a30 30 0 0 1 60 0v46" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" opacity=".8"/></g>
+<ellipse cx="600" cy="424" rx="118" ry="14" fill="#00000030"/>
+<path d="M504 424c0-60 22-88 52-88h88c30 0 52 28 52 88z" fill="#9A5420"/><path d="M516 412c2-44 18-64 42-64" fill="none" stroke="#D08A48" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round"/><path d="M562 424v-22a38 36 0 0 1 76 0v22z" fill="#3A1B08"/>
+<g class="fire"><path d="M572 424c-8-24 12-28 10-48 16 14 20 32 12 48z" fill="#ED2929"/><path d="M606 424c-8-24 10-30 10-46 16 14 18 30 12 46z" fill="#ED2929"/><path d="M584 424c-8-26 16-34 14-56 20 18 26 38 16 56z" fill="#FF8A00"/><path d="M592 424c-4-14 8-18 8-32 12 12 14 22 8 32z" fill="#FFBB00"/></g>
+<path d="M544 300h112c10 34-16 48-56 48s-66-14-56-48z" fill="#1B2A4E"/><rect x="534" y="290" width="132" height="14" rx="7" fill="#33457A"/><path d="M552 318h96" stroke="#F7F0DF" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+<svg x="552" y="206" width="96" height="96"><use href="#bhapa"/></svg>
+<g class="steam big"><path d="M572 214c-16-20 16-34 0-54s14-30 0-50"/><path d="M600 206c-16-20 16-34 0-54s14-30 0-50"/><path d="M628 214c-16-20 16-34 0-54s14-30 0-50"/></g>
+</svg></section>
+<svg class="border" aria-hidden="true"><rect width="100%" height="30" fill="url(#kb)"/></svg>
+
 <section class="menu pad" id="menu"><div class="in">
 <h2>Six pithas, one evening</h2>
 <p>Each one has its own shape, filling and story. Taste them all.</p>
 <ul id="pithas">
 <li style="--c:var(--red)"><div class="arch"><svg aria-hidden="true"><use href="#chitoi"/></svg></div><h3><span lang="bn">চিতই পিঠা</span>Chitoi</h3><p>Soft, spongy and served with bhorta.</p></li>
-<li style="--c:var(--yellow)"><div class="arch"><svg aria-hidden="true"><use href="#bhapa"/></svg></div><h3><span lang="bn">ভাপা পিঠা</span>Bhapa</h3><p>Steamed rice cake with molasses and coconut.</p></li>
+<li style="--c:var(--yellow)"><div class="arch"><svg aria-hidden="true"><use href="#bhapa"/></svg><svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg></div><h3><span lang="bn">ভাপা পিঠা</span>Bhapa</h3><p>Steamed rice cake with molasses and coconut.</p></li>
 <li style="--c:var(--blue)"><div class="arch"><svg aria-hidden="true"><use href="#jhal"/></svg></div><h3><span lang="bn">ঝাল পিঠা</span>Jhal</h3><p>The savoury one, with a kick of chilli.</p></li>
 <li style="--c:var(--green)"><div class="arch"><svg aria-hidden="true"><use href="#patishapta"/></svg></div><h3><span lang="bn">পাটিসাপটা</span>Patishapta</h3><p>Thin crepes rolled around sweet coconut.</p></li>
 <li style="--c:var(--red)"><div class="arch"><svg aria-hidden="true"><use href="#puli"/></svg></div><h3><span lang="bn">পুলি পিঠা</span>Puli</h3><p>Rice dumplings filled with coconut and gur.</p></li>
 <li style="--c:var(--yellow)"><div class="arch"><svg aria-hidden="true"><use href="#teler"/></svg></div><h3><span lang="bn">তেলের পিঠা</span>Teler</h3><p>Rice flour and gur, fried until it puffs.</p></li>
 </ul>
-<div class="tea"><svg aria-hidden="true"><use href="#cha"/></svg><div><h3>And hot <span lang="bn">চা</span></h3><p>A cup of tea to go with your pitha.</p></div></div>
+<div class="tea"><div class="cup"><svg aria-hidden="true"><use href="#cha"/></svg><svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg></div><div><h3>And hot <span lang="bn">চা</span></h3><p>A cup of tea to go with your pitha.</p></div><div class="more"><div class="cup"><svg aria-hidden="true"><use href="#cha"/></svg><svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg></div><div class="cup"><svg aria-hidden="true"><use href="#cha"/></svg><svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg></div><div class="cup"><svg aria-hidden="true"><use href="#cha"/></svg><svg class="steam" viewBox="0 0 60 70" aria-hidden="true"><path d="M14 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M30 66c-10-12 10-20 0-32s8-18 0-30"/><path d="M46 66c-10-12 10-20 0-32s8-18 0-30"/></svg></div></div></div>
 </div></section>
 
 <section class="plan pad"><div class="in">
 <h2>How the evening unfolds</h2>
 <p>We will confirm the final timings on WhatsApp.</p>
-<ol>
-<li style="--c:var(--red)"><time datetime="16:00">4:00 PM</time><b>Welcome</b><span>Arrive, settle in, meet your hosts.</span></li>
-<li style="--c:var(--yellow)"><time datetime="16:30">4:30 PM</time><b>Pitha stalls open</b><span>Taste and watch pitha being made.</span></li>
-<li style="--c:var(--green)"><time datetime="18:45">6:45 PM</time><b>Closing</b><span>Take-home pitha and <span class="nb">thank-yous.</span></span></li>
-</ol>
+<div class="track"><ol>
+<li style="--c:var(--red);--n:0"><time datetime="16:00">4:00 PM</time><b>Welcome</b><span>Arrive, settle in, meet your hosts.</span></li>
+<li style="--c:var(--yellow);--n:1"><time datetime="16:30">4:30 PM</time><b>Pitha stalls open</b><span>Taste and watch pitha being made.</span></li>
+<li style="--c:var(--green);--n:2"><time datetime="18:45">6:45 PM</time><b>Closing</b><span>Take-home pitha and <span class="nb">thank-yous.</span></span></li>
+</ol><svg class="needle" viewBox="0 0 70 12" aria-hidden="true"><path d="M2 6c0-3 3-5 8-5 18 0 40 2 58 5-18 3-40 5-58 5-5 0-8-2-8-5Zm6 0c0 1 1 2 3 2h9V4h-9C9 4 8 5 8 6Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
 </div></section>
 </main>
 
 <svg class="border" aria-hidden="true"><rect width="100%" height="30" fill="url(#kb)"/></svg>
 <section class="rsvp pad" id="rsvp">
+<div class="garland" id="garland" aria-hidden="true"></div>
 <svg class="running" aria-hidden="true"><rect width="100%" height="100%" fill="url(#run)"/></svg>
 <div class="in">
 <div><h2>Save your seat</h2><p>Let us know you're coming, so we can make enough pitha for everyone. We will confirm on WhatsApp.</p></div>
@@ -269,9 +379,48 @@ const MAP = 'https://share.google/HJhecE8sgoBONEP78';  // map link, also saved i
 
 const $ = id => document.getElementById(id);
 const cols = ['#ED2929','#FFBB00','#22B82B','#008EF8'];
-let h = '<circle cx="300" cy="300" r="292" fill="none" stroke="#FFBB00" stroke-width="4" stroke-dasharray="11 8" stroke-linecap="round"/>';
-for (let i = 0; i < 24; i++) h += `<use href="#petal" x="271" y="14" width="58" height="78" style="color:${cols[i % 4]}" transform="rotate(${i * 15} 300 300)"/>`;
+let h = '';
+for (let i = 0; i < 24; i++) h += `<g transform="rotate(${i * 15} 300 300)"><g class="pt" style="--i:${i};color:${cols[i % 4]}"><use href="#petal" x="271" y="14" width="58" height="78"/></g></g>`;
 $('petals').innerHTML = h;
+
+// Marigold garland: long strands at the sides, short in the middle
+h = '';
+for (let i = 0; i < 25; i++) {
+  const n = 2 + Math.round(Math.abs(i - 12) / 3);
+  h += `<div class="strand" style="--i:${i}">`;
+  for (let k = 0; k < n; k++) h += `<svg style="--c:${k === n - 1 ? '#ED2929' : k % 2 ? '#FF8A00' : '#FFBB00'}"><use href="#genda"/></svg>`;
+  h += '</div>';
+}
+$('garland').innerHTML = h;
+
+// Motion: "live" runs loops only while a section is on screen, "seen" starts one-time sewing
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+if (window.IntersectionObserver) {
+  const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+  document.querySelectorAll('header, section').forEach(e => { e.classList.add('scope'); live.observe(e); });
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+  }), {threshold: .3});
+  document.querySelectorAll('#pithas li, .tea, .track, form').forEach(e => { e.classList.add('see'); seen.observe(e); });
+}
+const dish = document.querySelector('.dish');
+if (matchMedia('(pointer: fine)').matches) document.querySelector('.hero').addEventListener('pointermove', e => {
+  dish.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(2));
+  dish.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(2));
+});
+function burst() {
+  if (calm.matches) return;
+  const b = $('go').getBoundingClientRect();
+  for (let i = 0; i < 36; i++) {
+    const d = document.createElement('div'), x = (Math.random() - .5) * 560, up = 160 + Math.random() * 320, spin = Math.random() * 900 - 450;
+    d.className = 'bit'; d.style.cssText = `left:${b.x + b.width / 2 - 11}px;top:${b.y}px;color:${cols[i % 4]}`;
+    d.innerHTML = '<svg width="22" height="30" aria-hidden="true"><use href="#petal"/></svg>';
+    document.body.append(d);
+    d.animate([{transform: 'scale(.3)', easing: 'cubic-bezier(.1,.7,.4,1)'},
+      {transform: `translate(${x * .8}px,${-up}px) rotate(${spin * .5}deg)`, offset: .4, easing: 'cubic-bezier(.5,0,.8,.6)'},
+      {transform: `translate(${x}px,${innerHeight * .6}px) rotate(${spin}deg)`, opacity: .2}], {duration: 2200 + Math.random() * 1200}).onfinish = () => d.remove();
+  }
+}
 
 $('venue').textContent = VENUE;
 document.querySelector('.map').href = MAP;
@@ -284,7 +433,7 @@ function first(e) { if (!music.contains(e.target)) play(); }
 starts.forEach(k => addEventListener(k, first, true));
 const show = () => {
   const on = !song.paused && !song.ended, label = on ? 'Pause music' : 'Play music';
-  music.classList.toggle('on', on); music.title = label; music.setAttribute('aria-label', label);
+  music.classList.toggle('on', on); dish.parentElement.classList.toggle('playing', on); music.title = label; music.setAttribute('aria-label', label);
 };
 for (const k of ['play', 'pause', 'ended']) song.addEventListener(k, show);
 music.addEventListener('click', () => { if (song.paused) play(); else { opened(); song.pause(); } });
@@ -336,6 +485,7 @@ $('form').addEventListener('submit', async e => {
       signal: AbortSignal.timeout(20000)});
     if (!res.ok) throw new Error(res.status);
     m.textContent = `Thank you, ${v('n')}. Your seat is saved. We will confirm on WhatsApp.`;
+    burst();
   } catch {
     m.classList.add('bad');
     m.textContent = 'Sorry, we could not save your RSVP. ';
