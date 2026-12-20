@@ -57,19 +57,33 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 
 .nb,.plan li .nb{display:inline;white-space:nowrap;margin:0}
 
-/* opening curtain */
-#cover{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--cream);overflow:hidden}
+/* opening: a putul nach stage */
+#cover{--top:clamp(62px,11svh,104px);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--cream);overflow:hidden}
 #cover::backdrop{background:none}
 .covered{overflow:hidden}
-.half{position:absolute;top:0;bottom:0;left:0;width:50.2%;background:repeating-linear-gradient(90deg,#1B2A4E 0 34px,#17244400 34px 40px),#172444;border-right:4px dashed var(--yellow)}
-.half+.half{left:auto;right:0;border-right:0;border-left:4px dashed var(--red)}
-#open{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.curtain{position:absolute;top:0;bottom:0;left:0;width:50.6%;background:repeating-linear-gradient(90deg,#9E1218 0,#CF1F25 16px,#F2493F 29px,#D3242A 42px,#9E1218 58px);box-shadow:inset 0 -40px 60px #0004}
+.curtain.r{left:auto;right:0;transform-origin:100% 50%}.curtain.l{transform-origin:0 50%}
+.curtain::after{content:"";position:absolute;inset:0 16px 34px 0;border:solid var(--yellow);border-width:0 4px 4px 0;border-style:dashed}
+.curtain.r::after{inset:0 0 34px 16px;border-width:0 0 4px 4px}
+.curtain::before{content:"";position:absolute;inset:auto 0 0;height:26px;background:radial-gradient(circle at 50% 35%,var(--yellow) 0 6px,#0000 7px) 0 0/18px 26px repeat-x,linear-gradient(var(--yellow),var(--yellow)) 0 4px/100% 3px no-repeat}
+.spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 58% at 50% 48%,#ffe9b833,#0000 70%),radial-gradient(ellipse 80% 75% at 50% 45%,#0000 55%,#0000004d)}
+.valance{position:absolute;inset:0 0 auto;height:var(--top);background:var(--navy);z-index:2}
+.valance svg{position:absolute;left:0;bottom:8px;width:100%;height:30px}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:radial-gradient(circle at 50% 0,var(--navy) 25px,#0000 26px) 0 0/52px 26px repeat-x}
+.valance::before{content:"";position:absolute;left:0;right:0;top:calc(100% + 20px);height:20px;background:radial-gradient(circle,var(--yellow) 0 7px,#0000 8px) 0 0/52px 20px repeat-x,radial-gradient(circle,#FF8A00 0 5px,#0000 6px) 0 13px/52px 14px repeat-x}
+.floor{position:absolute;inset:auto 0 0;height:clamp(28px,6svh,56px);background:repeating-linear-gradient(90deg,#8F4A15 0 92px,#6E3510 92px 95px);border-top:6px solid #5B2D0C;z-index:2}
+.floor::after{content:"";position:absolute;inset:8px 0 auto;border-top:3px dashed #FBD9A0;opacity:.7}
+#open{position:absolute;inset:0;z-index:3;width:100%;display:grid;place-content:center;padding:calc(var(--top) + 10px) 16px clamp(34px,7svh,64px);border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.show{display:grid;justify-items:center}
 #open:focus-visible{outline:0}#open:focus-visible .btn{outline:3px solid var(--cream);outline-offset:4px}
-.crest{width:min(56vw,250px);height:auto;border-radius:50%;background:var(--navy)}
-#open [lang=bn]{margin-top:18px;font-size:clamp(34px,9vw,52px);font-weight:700;line-height:1.3;color:var(--yellow)}
-#open strong{font-size:clamp(28px,7vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
-#open .btn{margin-top:26px}
-#open [lang=bn],#open strong{padding-inline:.35em;background:var(--navy)}
+.puppets{display:block;width:min(90vw,620px,68svh);height:auto;overflow:visible}
+.str{fill:none;stroke:#FFE9C4;stroke-width:1.2;opacity:.6}
+.sign{position:relative;display:grid;justify-items:center;margin-top:-4px;padding:12px 28px 16px;border-radius:14px;background:var(--navy);box-shadow:0 12px 30px #0006;transform-origin:50% -60svh}
+.sign::before{content:"";position:absolute;inset:8px;border:3px dashed var(--yellow);border-radius:8px}
+.sign::after{content:"";position:absolute;left:18%;right:18%;bottom:100%;height:100svh;border:solid #FFE9C499;border-width:0 1.5px;pointer-events:none}
+.sign [lang=bn]{font-size:clamp(30px,min(8vw,6.4svh),60px);font-weight:700;line-height:1.3;color:var(--yellow)}
+.sign strong{font-size:clamp(22px,min(6vw,4.8svh),44px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#open .btn{margin-top:clamp(14px,2.6svh,24px)}
 
 /* thread that sews along the top as the page scrolls */
 .thread{position:fixed;z-index:4;inset:0 0 auto;height:14px;overflow:clip;pointer-events:none;display:none}.js .thread{display:block}
@@ -167,13 +181,22 @@ footer img{display:block;width:190px;height:auto}
 /* ---- motion: only with JavaScript and when the visitor has not asked for less movement ---- */
 @property --sew{syntax:"<angle>";inherits:false;initial-value:360deg}
 .js .scope:not(.live) *,.js .scope:not(.live) *::before,.js .scope:not(.live) *::after{animation-play-state:paused!important}
-/* curtain */
+/* curtain: puppets come down, dance, are pulled up, then the curtains part */
 .js.covered .scope *{animation-play-state:paused!important}
-.js .crest{animation:bob 3s infinite ease-in-out}
+.js .show{animation:lower 1.4s .15s both cubic-bezier(.25,1.35,.5,1)}
+.js .pup{animation:dangle 2.6s infinite ease-in-out}.js .pup.b{animation-delay:-1.3s}
+.js .arm{animation:flap 1.3s infinite ease-in-out alternate}.js .arm.r{animation-delay:-.65s}
+.js .pup.a .arm.r{animation:lift 1.6s infinite ease-in-out alternate}.js .pup.b .arm.l{animation:wave .45s infinite ease-in-out alternate}
+.js .leg{animation:kick .65s infinite ease-in-out alternate}.js .leg.r{animation-delay:-.65s}
+.js .sign{animation:hang 3.2s infinite ease-in-out}
+.js .curtain{animation:breathe 5s infinite ease-in-out}.js .curtain.r{animation-delay:-2.5s}
 .js #open .btn{animation:nudge 1.6s infinite ease-in-out}
-.js .half{transition:transform 1s cubic-bezier(.7,0,.2,1)}.js #open{transition:opacity .3s,scale .3s}
-.js .parting .half{transform:translateX(-102%)}.js .parting .half+.half{transform:translateX(102%)}
-.js .parting #open{opacity:0;scale:1.12}
+.js .parting .show{animation:yank .65s cubic-bezier(.55,0,.9,.45) forwards}
+.js .parting .curtain.l{animation:pull-l 1.65s .35s cubic-bezier(.65,0,.25,1) forwards}
+.js .parting .curtain.r{animation:pull-r 1.65s .35s cubic-bezier(.65,0,.25,1) forwards}
+.js .parting .spot{animation:fade .5s .3s reverse forwards}
+.js .parting .valance{animation:away-up .55s 1.5s ease-in forwards}
+.js .parting .floor{animation:away-down .55s 1.5s ease-in forwards}
 /* opening */
 .js .hero [lang=bn]{animation:wipe .8s .1s both cubic-bezier(.2,.8,.2,1)}
 .ln i{display:inline-block;font-style:normal}
@@ -246,6 +269,19 @@ footer img{display:block;width:190px;height:auto}
 @keyframes tossx{0%{opacity:1;transform:translateX(0)}12%{opacity:1;transform:translateX(var(--dx))}13.5%,100%{opacity:0;transform:translateX(var(--dx))}}
 @keyframes tossy{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.5,1)}5.5%{transform:translateY(-120px);animation-timing-function:cubic-bezier(.5,0,.8,.4)}12%,100%{transform:translateY(96px)}}
 @keyframes catch{0%,11%,19%,100%{translate:0 0}14.5%{translate:0 -20px}}
+@keyframes lower{from{transform:translateY(-80svh)}}
+@keyframes yank{to{transform:translateY(-110svh)}}
+@keyframes dangle{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes flap{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes lift{from{transform:rotate(-6deg)}to{transform:rotate(10deg) translateY(-4px)}}
+@keyframes wave{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
+@keyframes kick{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+@keyframes hang{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes breathe{50%{transform:scaleX(.985) skewY(.25deg)}}
+@keyframes pull-l{0%{transform:none}52%{transform:scaleX(.15)}60%{transform:scaleX(.19) skewY(.8deg)}70%{transform:scaleX(.15)}84%{transform:scaleX(.15)}100%{transform:translateX(-100%) scaleX(.15)}}
+@keyframes pull-r{0%{transform:none}52%{transform:scaleX(.15)}60%{transform:scaleX(.19) skewY(-.8deg)}70%{transform:scaleX(.15)}84%{transform:scaleX(.15)}100%{transform:translateX(100%) scaleX(.15)}}
+@keyframes away-up{to{transform:translateY(-160%)}}
+@keyframes away-down{to{transform:translateY(110%)}}
 @keyframes fade{from{opacity:0}}
 @keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 @keyframes rise{from{transform:translateY(115%) rotate(5deg)}}
@@ -268,10 +304,14 @@ footer img{display:block;width:190px;height:auto}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <dialog id="cover" aria-label="Welcome to Pitha Utshob">
-<div class="half"></div><div class="half"></div>
-<button type="button" id="open" autofocus>
-<svg class="crest" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#FFBB00" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"/><circle cx="100" cy="100" r="82" fill="#F7F0DF"/><circle cx="100" cy="100" r="75" fill="none" stroke="#ED2929" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/><svg x="38" y="36" width="124" height="124"><use href="#bhapa"/></svg></svg>
-<span lang="bn">স্বাগতম</span><strong>Pitha Utshob</strong><span class="btn">Tap to open</span>
+<div class="curtain l"></div><div class="curtain r"></div>
+<div class="spot"></div>
+<div class="valance"><svg aria-hidden="true"><rect x="-60" width="130%" height="30" fill="url(#kb)"/></svg></div>
+<div class="floor"></div>
+<button type="button" id="open" autofocus><span class="show">
+<svg class="puppets" viewBox="0 36 400 246" aria-hidden="true"><g class="pup a" style="transform-origin:112px 58px"><path class="str" d="M112 50V-900"/><path d="M66 64h92M112 48v32" stroke="#7C3F12" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="64" r="5" fill="#C0692B"/><g class="leg l" style="transform-origin:102px 236px"><path d="M102 236l-5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="94" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><g class="leg r" style="transform-origin:122px 236px"><path d="M122 236l5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="130" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><path d="M90 240v-26a22 22 0 0 1 44 0v26z" fill="#008EF8" stroke="#F7F0DF" stroke-width="3"/><path d="M98 234v-18a14 14 0 0 1 28 0v18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".85"/><g class="arm l" style="transform-origin:92px 200px"><path d="M92 200L84 228" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="228" r="6.5" fill="#FFBB00" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M84 228L72 64"/></g><g class="arm r" style="transform-origin:132px 200px"><path d="M132 200L146 166" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="146" cy="166" r="6.5" fill="#FFBB00" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M146 166L152 64"/><svg x="124" y="126" width="44" height="44"><use href="#bhapa"/></svg></g><path class="str" d="M112 150V80"/><path class="str" d="M94 214L82 64M130 214L142 64"/><circle cx="112" cy="170" r="21" fill="#FFBB00" stroke="#F7F0DF" stroke-width="3"/><circle cx="105" cy="168" r="2.6" fill="#1B2A4E"/><circle cx="119" cy="168" r="2.6" fill="#1B2A4E"/><path d="M106 177q6 5 12 0" fill="none" stroke="#1B2A4E" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/><circle cx="124" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/></g><g class="pup b" style="transform-origin:288px 58px"><path class="str" d="M288 50V-900"/><path d="M242 64h92M288 48v32" stroke="#7C3F12" stroke-width="7" stroke-linecap="round"/><circle cx="288" cy="64" r="5" fill="#C0692B"/><g class="leg l" style="transform-origin:278px 236px"><path d="M278 236l-5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="270" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><g class="leg r" style="transform-origin:298px 236px"><path d="M298 236l5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="306" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><path d="M266 240v-26a22 22 0 0 1 44 0v26z" fill="#FFBB00" stroke="#F7F0DF" stroke-width="3"/><path d="M274 234v-18a14 14 0 0 1 28 0v18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".85"/><g class="arm l" style="transform-origin:268px 200px"><path d="M268 200L254 160" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="254" cy="160" r="6.5" fill="#22B82B" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M254 160L248 64"/></g><g class="arm r" style="transform-origin:308px 200px"><path d="M308 200L318 228" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="318" cy="228" r="6.5" fill="#22B82B" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M318 228L328 64"/></g><path class="str" d="M288 150V80"/><path class="str" d="M270 214L258 64M306 214L318 64"/><circle cx="288" cy="170" r="21" fill="#22B82B" stroke="#F7F0DF" stroke-width="3"/><circle cx="281" cy="168" r="2.6" fill="#1B2A4E"/><circle cx="295" cy="168" r="2.6" fill="#1B2A4E"/><path d="M282 177q6 5 12 0" fill="none" stroke="#1B2A4E" stroke-width="2.2" stroke-linecap="round"/><circle cx="276" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/><circle cx="300" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/></g></svg>
+<span class="sign"><span lang="bn">স্বাগতম</span><strong>Pitha Utshob</strong></span>
+<span class="btn">Tap to open</span></span>
 </button>
 </dialog>
 <script>if (document.getElementById('cover').showModal) { document.getElementById('cover').showModal(); document.documentElement.classList.add('covered'); }</script>
@@ -531,7 +571,7 @@ function part() {
   if (!cover.open || cover.classList.contains('parting')) return;
   cover.classList.add('parting');
   document.documentElement.classList.remove('covered');
-  setTimeout(() => cover.close(), root.classList.contains('js') ? 1000 : 0);
+  setTimeout(() => cover.close(), root.classList.contains('js') ? 2100 : 0);
 }
 $('open').addEventListener('click', part);
 cover.addEventListener('cancel', e => { e.preventDefault(); part(); });
