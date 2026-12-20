@@ -28,7 +28,7 @@ label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 input{width:100%;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
 #login .btn{width:100%;margin-top:16px}
 .err{color:var(--red);font-weight:600;min-height:1.6em;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
 .stat{background:var(--paper);border-radius:16px;padding:16px 18px;border-top:6px solid var(--c)}
 .stat b{display:block;font:800 36px/1.1 "Baloo Da 2",sans-serif}.stat span{color:var(--soft);font-size:14px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -37,7 +37,6 @@ input{width:100%;min-height:46px;padding:0 14px;border:2px solid var(--line);bor
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;color:var(--soft);font-weight:700;background:#fbf6ea}
-td.n{text-align:right;font-weight:700}th.n{text-align:right}
 td a{color:var(--navy);font-weight:600}
 td small{color:var(--soft)}
 .del{border:0;background:transparent;color:var(--red);font-weight:700;cursor:pointer;padding:6px 8px;border-radius:8px}
@@ -46,11 +45,9 @@ td small{color:var(--soft)}
 .note{background:#fff3cd;border-radius:12px;padding:14px 16px;margin-bottom:18px}
 [hidden]{display:none!important}
 @media(max-width:640px){
- .stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}
  thead{display:none}table,tbody,tr,td{display:block}
  tr{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 12px}
- td{padding:0;border:0}td.nm{font-weight:700;font-size:17px}td.n{grid-row:1;grid-column:2}
- td.n::after{content:" জন"}td.t,td.ph{grid-column:1}td.x{grid-column:2;grid-row:2/4;align-self:center}
+ td{padding:0;border:0}td.nm{font-weight:700;font-size:17px}td.nm,td.ph,td.t{grid-column:1}td.x{grid-column:2;grid-row:1/4;align-self:center}
 }
 </style>
 </head>
@@ -69,8 +66,7 @@ td small{color:var(--soft)}
 <main class="in" id="panel" hidden>
   <div class="stats">
     <div class="stat" style="--c:var(--red)"><b id="sR">০</b><span>জন সাড়া দিয়েছেন</span></div>
-    <div class="stat" style="--c:var(--green)"><b id="sG">০</b><span>মোট অতিথি আসছেন</span></div>
-    <div class="stat" style="--c:var(--blue)"><b id="sT">০</b><span>আজ নতুন সাড়া</span></div>
+        <div class="stat" style="--c:var(--blue)"><b id="sT">০</b><span>আজ নতুন সাড়া</span></div>
   </div>
   <div class="tools">
     <input id="q" type="search" placeholder="নাম বা নম্বর দিয়ে খুঁজুন" aria-label="খুঁজুন">
@@ -79,7 +75,7 @@ td small{color:var(--soft)}
   </div>
   <div class="err" id="perr" role="alert"></div>
   <div class="card"><table>
-    <thead><tr><th>নাম</th><th>WhatsApp</th><th class="n">কতজন</th><th>কখন</th><th></th></tr></thead>
+    <thead><tr><th>নাম</th><th>WhatsApp</th><th>কখন</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table><div class="empty" id="none" hidden>এখনো কেউ সাড়া দেননি।</div></div>
 </main>
@@ -111,9 +107,8 @@ function draw(){
   const list=all.filter(r=>!q||r.name.toLowerCase().includes(q)||r.whatsapp.includes(q));
   const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
   $('sR').textContent=bn(all.length);
-  $('sG').textContent=bn(all.reduce((a,r)=>a+r.guests,0));
   $('sT').textContent=bn(all.filter(r=>new Date(r.created_at).toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})===today).length);
-  $('rows').innerHTML=list.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td class="ph"><a href="https://wa.me/88${esc(r.whatsapp)}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a></td><td class="n">${bn(r.guests)}</td><td class="t"><small>${when(r.created_at)}${r.updated_at&&new Date(r.updated_at)-new Date(r.created_at)>1000?' · বদলেছেন':''}</small></td><td class="x"><button class="del" data-id="${r.id}" data-name="${esc(r.name)}">মুছুন</button></td></tr>`).join('');
+  $('rows').innerHTML=list.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td class="ph"><a href="https://wa.me/88${esc(r.whatsapp)}" target="_blank" rel="noopener">${esc(r.whatsapp)}</a></td><td class="t"><small>${when(r.created_at)}${r.updated_at&&new Date(r.updated_at)-new Date(r.created_at)>1000?' · বদলেছেন':''}</small></td><td class="x"><button class="del" data-id="${r.id}" data-name="${esc(r.name)}">মুছুন</button></td></tr>`).join('');
   $('none').hidden=list.length>0;
   $('none').textContent=all.length?'এই খোঁজে কাউকে পাওয়া যায়নি।':'এখনো কেউ সাড়া দেননি।';
 }
@@ -128,7 +123,7 @@ $('rows').addEventListener('click',async e=>{
 });
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-  const lines=[['Name','WhatsApp','Guests','RSVP time (Dhaka)'].map(cell).join(',')].concat(all.map(r=>[r.name,r.whatsapp,r.guests,new Date(r.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})].map(cell).join(',')));
+  const lines=[['Name','WhatsApp','RSVP time (Dhaka)'].map(cell).join(',')].concat(all.map(r=>[r.name,r.whatsapp,new Date(r.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})].map(cell).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='pitha-utshob-rsvp.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 if(pw)load();

@@ -19,7 +19,7 @@ export async function POST(request) {
 
   const name = String(body.name ?? '').replace(/\s+/g, ' ').trim();
   const whatsapp = String(body.whatsapp ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s()-]/g, '').replace(/^\+?88/, '');
-  const guests = Number(body.guests);
+  const guests = body.guests === undefined ? 1 : Number(body.guests);
   if (!name || name.length > 100) return reply(400, { error: 'আপনার নাম লিখুন।' });
   if (!/^01\d{9}$/.test(whatsapp)) return reply(400, { error: '০১ দিয়ে শুরু ১১ সংখ্যার WhatsApp নম্বর লিখুন।' });
   if (!Number.isInteger(guests) || guests < 1 || guests > 5) return reply(400, { error: '১ থেকে ৫ জনের মধ্যে বেছে নিন।' });
