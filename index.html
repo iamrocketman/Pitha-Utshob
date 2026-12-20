@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--cloth);color:var(--text);font:500 17px/1.7 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}
 p,h3,li span{text-wrap:pretty}
-h2{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.3;letter-spacing:0;text-wrap:balance}
 .d,h1,h2,h3,.btn,time,.sign,.cd b,.quiz button{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif}
 h1,h2,h3,.sign strong{letter-spacing:0!important}
 .pad{padding-inline:max(5vw,20px,env(safe-area-inset-left,0px))}
@@ -43,7 +43,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 nav img{display:block;width:clamp(150px,20vw,196px);height:auto}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding-block:24px 56px;min-height:min(calc(100svh - 110px),720px)}
 .kick{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.3;color:var(--yellow)}
-h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spacing:-.035em}
+h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:1.12;letter-spacing:0}
 .lede{max-width:38ch;text-wrap:pretty;margin-top:20px;font-size:18px}
 .when{margin-top:26px;font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.35}
 .when small{text-wrap:balance;display:block;margin-top:4px;font-size:16px;font-weight:500}
@@ -55,7 +55,7 @@ h1{font-size:clamp(50px,7.6vw,100px);font-weight:800;line-height:.95;letter-spac
 .pi{position:absolute;left:calc(var(--x)/6*1%);top:calc(var(--y)/6*1%);width:calc(var(--w)/6*1%);height:calc(var(--w)/6*1%)}
 .steam{overflow:visible;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 7}
 .food .steam{position:absolute;left:43.5%;top:25%;width:12%;stroke:#C9BFA6}
-.ln{display:inline-block;overflow:clip;padding:.1em .06em .06em 0;margin:-.1em 0 -.06em}.ln>span{display:inline-block}
+.ln{display:inline-block;overflow:clip;padding:.4em .14em .2em;margin:-.4em -.14em -.2em}.ln>span{display:inline-block}
 
 .nb,.plan li .nb{display:inline;white-space:nowrap;margin:0}
 
@@ -249,7 +249,7 @@ footer img{display:block;width:190px;height:auto}
 .fall i{position:absolute;top:-40px;left:calc(var(--x)*1%);width:var(--w);height:calc(var(--w)*1.35);color:var(--c);opacity:.75;animation:fall var(--t) calc(var(--t)*var(--d)*-1) linear infinite}
 .fall svg{display:block;width:100%;height:100%;animation:tumble calc(var(--t)*.3) infinite alternate ease-in-out}
 /* headings rise word by word, garland drops, borders run */
-.w{display:inline-block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}.w i{display:inline-block;font-style:normal}
+.w{display:inline-block;overflow:clip;padding:.4em .14em .2em;margin:-.4em -.14em -.2em}.w i{display:inline-block;font-style:normal}
 .js .w i{transition:translate .7s calc(var(--i)*.07s) cubic-bezier(.2,1.1,.3,1),rotate .7s calc(var(--i)*.07s)}
 .js .see:not(.seen) .w i{translate:0 120%;rotate:6deg}
 .js .strand{transition:translate .9s calc(var(--i)*.03s) cubic-bezier(.3,1.5,.5,1)}
