@@ -96,6 +96,9 @@ label{display:block;margin-bottom:6px;font-size:15px;font-weight:700}
 input{width:100%;min-height:48px;padding:10px 14px;border:2px solid light-dark(#8b8474,#7d89ab);border-radius:8px;background:var(--cloth);color:var(--text);font:500 16px Montserrat,sans-serif}
 input[aria-invalid=true]{border-color:var(--err)}
 form .btn{width:100%}
+.hp{position:absolute;left:-9999px}
+.btn:disabled{opacity:.6;cursor:wait}
+#msg a{color:inherit}
 #msg{font-weight:600}#msg:empty{display:none}#msg.bad{color:var(--err)}
 
 footer{background:var(--navy);color:var(--cream)}
@@ -233,9 +236,10 @@ footer img{display:block;width:190px;height:auto}
 <div class="in">
 <div><h2>Save your seat</h2><p>Let us know you're coming, so we can make enough pitha for everyone. We will confirm on WhatsApp.</p></div>
 <form id="form" novalidate>
-<div class="wide"><label for="n">Full name</label><input id="n" autocomplete="name"></div>
+<div class="wide"><label for="n">Full name</label><input id="n" autocomplete="name" maxlength="100"></div>
 <div class="wide"><label for="p">WhatsApp number</label><input id="p" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
 <div class="wide"><label for="g">Guests</label><input id="g" type="number" inputmode="numeric" min="1" max="5" value="1"></div>
+<div class="hp" aria-hidden="true"><label for="w">Leave this empty</label><input id="w" tabindex="-1" autocomplete="off"></div>
 <button class="btn wide" id="go">Confirm my RSVP</button>
 <p class="wide" id="msg" role="status"></p>
 </form>
@@ -278,7 +282,7 @@ $('cal').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });
 
-$('form').addEventListener('submit', e => {
+$('form').addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), phone = v('p').replace(/[\s()-]/g, ''), guests = Number(v('g'));
   const checks = [
@@ -287,12 +291,32 @@ $('form').addEventListener('submit', e => {
     ['g', Number.isInteger(guests) && guests >= 1 && guests <= 5, 'Guests must be between 1 and 5.']];
   for (const [id, ok] of checks) $(id).setAttribute('aria-invalid', String(!ok));
   const bad = checks.find(c => !c[1]), m = $('msg');
-  m.classList.toggle('bad', !!bad || !WHATSAPP);
+  m.classList.toggle('bad', !!bad);
   if (bad) { m.textContent = bad[2]; $(bad[0]).focus(); return; }
-  if (!WHATSAPP) { m.textContent = 'RSVPs are not open yet, so nothing was sent. Please try again soon.'; return; }
   const text = `Pitha Utshob RSVP\nName: ${v('n')}\nWhatsApp: ${phone}\nGuests: ${guests}`;
-  m.textContent = 'Opening WhatsApp. Press send there to finish your RSVP.';
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  // GitHub Pages and a file opened from disk cannot save RSVPs, so they use WhatsApp
+  if (location.protocol === 'file:' || location.hostname.endsWith('.github.io')) {
+    m.textContent = 'Opening WhatsApp. Press send there to finish your RSVP.';
+    location.href = wa;
+    return;
+  }
+  $('go').disabled = true;
+  m.textContent = 'Saving your seat...';
+  try {
+    const res = await fetch('/api/rsvp', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name: v('n'), whatsapp: phone, guests, website: $('w').value}),
+      signal: AbortSignal.timeout(20000)});
+    if (!res.ok) throw new Error(res.status);
+    m.textContent = `Thank you, ${v('n')}. Your seat is saved. We will confirm on WhatsApp.`;
+  } catch {
+    m.classList.add('bad');
+    m.textContent = 'Sorry, we could not save your RSVP. ';
+    const a = document.createElement('a');
+    a.href = wa; a.textContent = 'Send it on WhatsApp instead';
+    m.append(a, '.');
+  } finally { $('go').disabled = false; }
 });
 }
 </script>
