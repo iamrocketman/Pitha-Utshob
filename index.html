@@ -41,11 +41,11 @@ h1,h2,h3,.sign strong{letter-spacing:0!important}
 .hero .in{position:relative}
 nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px}
 nav img{display:block;width:clamp(150px,20vw,196px);height:auto}
-.split{display:grid;grid-template:"title dish" auto "info dish" auto/minmax(0,1fr) minmax(0,1.1fr);align-content:center;column-gap:24px;padding-block:24px 56px;min-height:min(calc(100svh - 110px),720px)}
+.split{display:grid;grid-template:"title dish" auto "story dish" auto "info dish" auto/minmax(0,1fr) minmax(0,1.1fr);align-content:center;column-gap:24px;padding-block:24px 56px;min-height:min(calc(100svh - 110px),720px)}
 .kick{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.3;color:var(--yellow)}
 h1{font-size:clamp(50px,7.6vw,100px);margin-top:.1em;font-weight:800;line-height:1.12;letter-spacing:0}
-.title{grid-area:title;align-self:end}.info{grid-area:info}.dish{grid-area:dish;align-self:center}
-.info h2{margin-top:16px;font-size:clamp(25px,2.7vw,36px)}
+.title{grid-area:title;align-self:end}.story{grid-area:story}.info{grid-area:info}.dish{grid-area:dish;align-self:center}
+.story h2{margin-top:16px;font-size:clamp(25px,2.7vw,36px)}
 .lede{max-width:54ch;text-wrap:pretty;margin-top:10px}
 .when{margin-top:26px;font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.35}
 .when small{text-wrap:balance;display:block;margin-top:4px;font-size:16px;font-weight:500}
@@ -163,8 +163,8 @@ footer img{display:block;width:190px;height:auto}
 @media(max-width:800px){
 .more{display:none}
 .scene{height:60vw}
-.split{grid-template:"title" auto "dish" auto "info" auto/minmax(0,1fr);padding-block:28px 40px;min-height:0}
-.dish{width:108%;margin:8px -4% 0}
+.split{grid-template:"title" auto "story" auto "dish" auto "info" auto/minmax(0,1fr);padding-block:28px 40px;min-height:0}
+.dish{width:108%;margin:20px -4% 0}.story h2{margin-top:8px}
 #pithas{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
 #pithas h3{font-size:20px}
 .arch::after{inset:8px}
@@ -372,6 +372,10 @@ footer img{display:block;width:190px;height:auto}
 <p class="kick">HDNB-র আড্ডায় জমজমাট</p>
 <h1><span class="ln"><span>পিঠা</span></span> <span class="ln"><span>উৎসব</span></span></h1>
 </div>
+<div class="story">
+<h2>শীতের সেরা জায়গা চুলার পাশে</h2>
+<p class="lede">বাইরে জমাট শীত, ভেতরে চুলার আগুন আর গরম গরম পিঠা। চেনা রান্নাঘরের সেই মায়া আর পিঠার স্বাদ ভাগ করে নিতে HDNB-র আসরে আপনাকে সাদর নিমন্ত্রণ।</p>
+</div>
 <div class="dish" role="img" aria-label="সূচিকর্মের পাপড়িতে ঘেরা থালায় ছয় রকমের পিঠা">
 <svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="292" fill="none" stroke="#FFBB00" stroke-width="4" stroke-dasharray="11 8" stroke-linecap="round"/><g id="petals"></g></svg>
 <svg class="platter" viewBox="0 0 600 600" aria-hidden="true"><circle cx="306" cy="314" r="206" fill="#0E1833"/><circle cx="300" cy="300" r="206" fill="#F7F0DF"/><circle cx="300" cy="300" r="196" fill="none" stroke="#ED2929" stroke-width="5" stroke-dasharray="13 8" stroke-linecap="round"/><circle cx="300" cy="300" r="178" fill="#EADFC6"/><circle cx="303" cy="304" r="174" fill="#FFFAF0"/></svg>
@@ -386,8 +390,6 @@ footer img{display:block;width:190px;height:auto}
 </div>
 </div>
 <div class="info">
-<h2>শীতের সেরা জায়গা চুলার পাশে</h2>
-<p class="lede">বাইরে জমাট শীত, ভেতরে চুলার আগুন আর গরম গরম পিঠা। চেনা রান্নাঘরের সেই মায়া আর পিঠার স্বাদ ভাগ করে নিতে HDNB-র আসরে আপনাকে সাদর নিমন্ত্রণ।</p>
 <p class="when">২৬ ডিসেম্বর, শনিবার, <span class="nb">বিকেল ৪টা থেকে সন্ধ্যা ৭টা</span><small id="venue">HDNB, House 05, Road 19, Sector 11, Dhaka 1230</small><small class="lift">HDNB-তে আসতে লিফটের 3 নম্বর বাটন চাপুন</small></p>
 <a class="map" href="https://maps.app.goo.gl/jWnhgZRCr7kmkPPV6" target="_blank" rel="noopener">Google Maps-এ দেখুন</a>
 <div class="cd" id="cd" aria-live="off"><p>উৎসব শুরু হতে বাকি</p><div><span><b id="cd-d">০</b>দিন</span><span><b id="cd-h">০</b>ঘণ্টা</span><span><b id="cd-m">০</b>মিনিট</span><span><b id="cd-s">০</b>সেকেন্ড</span></div></div>
