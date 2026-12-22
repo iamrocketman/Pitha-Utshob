@@ -170,6 +170,7 @@ h1{font-size:clamp(50px,7.6vw,100px);margin-top:.1em;font-weight:800;line-height
 .plan li::after{content:"";position:absolute;top:0;left:0;width:68px;height:68px;border-radius:50%;background:var(--c);outline:2px dashed #ffffffd9;outline-offset:-7px}
 .plan time{display:block;font-size:clamp(22px,2.1vw,27px);font-weight:800;line-height:1.2}
 .plan b{display:block;margin-top:6px;font-size:17px;font-weight:700;line-height:1.35}
+.artist{font-style:italic;font-weight:800;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.08em}
 .plan li span{display:block;margin-top:4px;color:var(--soft)}
 
 .bit{position:fixed;z-index:6;width:22px;height:30px;pointer-events:none}
@@ -177,6 +178,7 @@ footer{background:var(--navy);color:var(--cream)}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-block:32px 92px}
 footer small{font-size:15px;opacity:.85}
 footer p{line-height:1.6}
+footer .flift{color:var(--yellow);font-weight:700;opacity:1}
 footer img{display:block;width:190px;height:auto}
 
 @media(max-width:1100px){#pithas{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -411,7 +413,7 @@ footer img{display:block;width:190px;height:auto}
 </div>
 </div>
 <div class="info">
-<p class="when">২৬ ডিসেম্বর, শনিবার, <span class="nb">বিকেল ৪টা থেকে সন্ধ্যা ৭টা</span><small class="lift">HDNB-তে আসতে লিফটের 3 নম্বর বাটন চাপুন</small><small id="venue">House 05, Road 19, Sector 11, Dhaka 1230</small></p>
+<p class="when">২৬ ডিসেম্বর, শনিবার, <span class="nb">বিকেল ৪টা থেকে সন্ধ্যা ৭টা</span><small class="lift">Lift 3</small><small id="venue">House 05, Road 19, Sector 11, Dhaka 1230</small></p>
 <a class="btn map" href="https://maps.app.goo.gl/jWnhgZRCr7kmkPPV6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7.5-7.2 7.5-12.4a7.5 7.5 0 0 0-15 0C4.500 14.8 12 22 12 22Z" fill="#ED2929"/><circle cx="12" cy="9.600" r="2.900" fill="#FFFAF0"/></svg>Google Maps-এ দেখুন</a>
 <div class="cd" id="cd" aria-live="off"><p>উৎসব শুরু হতে বাকি</p><div><span><b id="cd-d">০</b>দিন</span><span><b id="cd-h">০</b>ঘণ্টা</span><span><b id="cd-m">০</b>মিনিট</span><span><b id="cd-s">০</b>সেকেন্ড</span></div></div>
 </div>
@@ -463,13 +465,13 @@ footer img{display:block;width:190px;height:auto}
 <li style="--c:var(--red);--n:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M8 23 24 9l16 14" stroke="#fff" stroke-width="4" fill="none"/><path d="M13 23v16h22V23" fill="#fff"/><path d="M20 39v-8a4 4 0 0 1 8 0v8z" fill="#1B2A4E"/></svg><time>4:00–5:00 PM</time><b>Arrival &amp; Buffer</b></li>
 <li style="--c:var(--yellow);--n:1"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><use href="#bhapa" x="4" y="3" width="40" height="40"/></svg><time>5:00–6:00 PM</time><b>Pitha Serving</b></li>
 <li style="--c:var(--blue);--n:2"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="15" r="6.500" fill="#fff"/><path d="M6 39V32a10 10 0 0 1 20 0v7z" fill="#fff"/><circle cx="33" cy="15" r="6.500" fill="#FFBB00"/><path d="M23 39V32a10 10 0 0 1 20 0v7z" fill="#FFBB00" stroke="#008EF8" stroke-width="2"/></svg><time>5:00–6:00 PM</time><b>Networking</b></li>
-<li style="--c:var(--green);--n:3"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34V13l19-4v21" fill="none" stroke="#fff" stroke-width="4"/><circle cx="13" cy="34" r="5.500" fill="#fff"/><circle cx="32" cy="30" r="5.500" fill="#fff"/></svg><time>6:00–7:00 PM</time><b>Jamming by Mahir Bin Mehedi</b></li>
+<li style="--c:var(--green);--n:3"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34V13l19-4v21" fill="none" stroke="#fff" stroke-width="4"/><circle cx="13" cy="34" r="5.500" fill="#fff"/><circle cx="32" cy="30" r="5.500" fill="#fff"/></svg><time>6:00–7:00 PM</time><b>Jamming by <em class="artist">Mahir Bin Mehedi</em></b></li>
 </ol><svg class="needle" viewBox="0 0 70 12" aria-hidden="true"><path d="M2 6c0-3 3-5 8-5 18 0 40 2 58 5-18 3-40 5-58 5-5 0-8-2-8-5Zm6 0c0 1 1 2 3 2h9V4h-9C9 4 8 5 8 6Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
 </div></section>
 </main>
 
 <svg class="border" aria-hidden="true"><rect x="-60" width="130%" height="30" fill="url(#kb)"/></svg>
-<footer class="pad"><div class="in"><img id="footlogo" width="2028" height="516" alt="HDNB, Human Development Network Bangladesh"><p>পিঠা উৎসব, ২৬ ডিসেম্বর, শনিবার, <span class="nb">বিকেল ৪টা থেকে সন্ধ্যা ৭টা</span><br><small>House 05, Road 19, Sector 11, Dhaka 1230</small></p></div></footer>
+<footer class="pad"><div class="in"><img id="footlogo" width="2028" height="516" alt="HDNB, Human Development Network Bangladesh"><p>পিঠা উৎসব, ২৬ ডিসেম্বর, শনিবার, <span class="nb">বিকেল ৪টা থেকে সন্ধ্যা ৭টা</span><br><small class="flift">Lift 3</small><br><small>House 05, Road 19, Sector 11, Dhaka 1230</small></p></div></footer>
 <script>document.getElementById('footlogo').src = document.querySelector('nav img').src</script>
 
 <audio id="song" src="pitha-music.m4a?v=4" preload="auto" loop></audio>
