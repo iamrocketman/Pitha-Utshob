@@ -77,17 +77,13 @@ h1{font-size:clamp(50px,7.6vw,100px);margin-top:.1em;font-weight:800;line-height
 #cover{--top:clamp(62px,11vh,104px);--top:clamp(62px,11svh,104px);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--cream);overflow:hidden}
 #cover::backdrop{background:none}
 .covered{overflow:hidden}
-.curtain{position:absolute;top:0;bottom:0;left:0;width:50.6%;background:repeating-linear-gradient(90deg,#9E1218 0,#CF1F25 16px,#F2493F 29px,#D3242A 42px,#9E1218 58px);box-shadow:inset 0 -40px 60px #0004}
-.curtain.r{left:auto;right:0;transform-origin:100% 50%}.curtain.l{transform-origin:0 50%}
-.curtain::after{content:"";position:absolute;inset:0 16px 34px 0;border:solid var(--yellow);border-width:0 4px 4px 0;border-style:dashed}
-.curtain.r::after{inset:0 0 34px 16px;border-width:0 0 4px 4px}
-.curtain::before{content:"";position:absolute;inset:auto 0 0;height:26px;background:radial-gradient(circle at 50% 35%,var(--yellow) 0 6px,#0000 7px) 0 0/18px 26px repeat-x,linear-gradient(var(--yellow),var(--yellow)) 0 4px/100% 3px no-repeat}
-.spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 58% at 50% 48%,#ffe9b833,#0000 70%),radial-gradient(ellipse 80% 75% at 50% 45%,#0000 55%,#0000004d)}
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.spot{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 58% at 50% 48%,#ffe9b833,#0000 70%),radial-gradient(ellipse 80% 75% at 50% 45%,#0000 55%,#0000004d)}
 .valance{position:absolute;inset:0 0 auto;height:var(--top);background:var(--navy);z-index:2}
 .valance svg{position:absolute;left:0;bottom:8px;width:100%;height:30px}
 .valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:radial-gradient(circle at 50% 0,var(--navy) 25px,#0000 26px) 0 0/52px 26px repeat-x}
 .valance::before{content:"";position:absolute;left:0;right:0;top:calc(100% + 20px);height:20px;background:radial-gradient(circle,var(--yellow) 0 7px,#0000 8px) 0 0/52px 20px repeat-x,radial-gradient(circle,#FF8A00 0 5px,#0000 6px) 0 13px/52px 14px repeat-x}
-.floor{position:absolute;inset:auto 0 0;height:clamp(28px,6vh,56px);height:clamp(28px,6svh,56px);background:repeating-linear-gradient(90deg,#8F4A15 0 92px,#6E3510 92px 95px);border-top:6px solid #5B2D0C;z-index:2}
+.floor{position:absolute;inset:auto 0 0;height:clamp(28px,6vh,56px);height:clamp(28px,6svh,56px);background:repeating-linear-gradient(90deg,#8F4A15 0 92px,#6E3510 92px 95px);border-top:6px solid #5B2D0C}
 .floor::after{content:"";position:absolute;inset:8px 0 auto;border-top:3px dashed #FBD9A0;opacity:.7}
 #open{position:absolute;inset:0;z-index:3;width:100%;display:grid;place-content:center;padding:calc(var(--top) + 10px) 16px clamp(34px,7vh,64px);padding:calc(var(--top) + 10px) 16px clamp(34px,7svh,64px);border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .show{display:grid;justify-items:center}
@@ -201,7 +197,7 @@ footer img{display:block;width:190px;height:auto}
 /* ---- motion: only with JavaScript and when the visitor has not asked for less movement ---- */
 @property --sew{syntax:"<angle>";inherits:false;initial-value:360deg}
 .js .scope:not(.live) *,.js .scope:not(.live) *::before,.js .scope:not(.live) *::after{animation-play-state:paused!important}
-/* curtain: puppets come down, dance, are pulled up, then the curtains part */
+/* curtain: puppets come down, dance, are pulled up, then the curtain rises (the cloth itself is drawn by a script) */
 .js.covered .scope *{animation-play-state:paused!important}
 .js .show{animation:lower 1.4s .15s both cubic-bezier(.25,1.35,.5,1)}
 .js .pup{animation:dangle 2.6s infinite ease-in-out}.js .pup.b{animation-delay:-1.3s}
@@ -209,11 +205,8 @@ footer img{display:block;width:190px;height:auto}
 .js .pup.a .arm.r{animation:lift 1.6s infinite ease-in-out alternate}.js .pup.b .arm.l{animation:wave .45s infinite ease-in-out alternate}
 .js .leg{animation:kick .65s infinite ease-in-out alternate}.js .leg.r{animation-delay:-.65s}
 .js .sign{animation:hang 3.2s infinite ease-in-out}
-.js .curtain{animation:breathe 5s infinite ease-in-out}.js .curtain.r{animation-delay:-2.5s}
 .js #open .btn{animation:nudge 1.6s infinite ease-in-out}
 .js .parting .show{animation:yank .65s cubic-bezier(.55,0,.9,.45) forwards}
-.js .parting .curtain.l{animation:pull-l 1.65s .35s cubic-bezier(.65,0,.25,1) forwards}
-.js .parting .curtain.r{animation:pull-r 1.65s .35s cubic-bezier(.65,0,.25,1) forwards}
 .js .parting .spot{animation:fade .5s .3s reverse forwards}
 .js .parting .valance{animation:away-up .55s 1.5s ease-in forwards}
 .js .parting .floor{animation:away-down .55s 1.5s ease-in forwards}
@@ -293,9 +286,6 @@ footer img{display:block;width:190px;height:auto}
 @keyframes wave{from{transform:rotate(-24deg)}to{transform:rotate(14deg)}}
 @keyframes kick{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
 @keyframes hang{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-@keyframes breathe{50%{transform:scaleX(.985) skewY(.25deg)}}
-@keyframes pull-l{0%{transform:none}52%{transform:scaleX(.15)}60%{transform:scaleX(.19) skewY(.8deg)}70%{transform:scaleX(.15)}84%{transform:scaleX(.15)}100%{transform:translateX(-100%) scaleX(.15)}}
-@keyframes pull-r{0%{transform:none}52%{transform:scaleX(.15)}60%{transform:scaleX(.19) skewY(-.8deg)}70%{transform:scaleX(.15)}84%{transform:scaleX(.15)}100%{transform:translateX(100%) scaleX(.15)}}
 @keyframes away-up{to{transform:translateY(-160%)}}
 @keyframes away-down{to{transform:translateY(110%)}}
 @keyframes tick{from{transform:translateY(-40%);opacity:0}}
@@ -324,10 +314,10 @@ footer img{display:block;width:190px;height:auto}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <dialog id="cover" aria-label="পিঠা উৎসবে স্বাগতম">
-<div class="curtain l"></div><div class="curtain r"></div>
+<div class="floor"></div>
+<canvas id="cloth" aria-hidden="true"></canvas>
 <div class="spot"></div>
 <div class="valance"><svg aria-hidden="true"><rect x="-60" width="130%" height="30" fill="url(#kb)"/></svg></div>
-<div class="floor"></div>
 <button type="button" id="open" autofocus><span class="show">
 <svg class="puppets" viewBox="0 36 400 246" aria-hidden="true"><g class="pup a" style="transform-origin:112px 58px"><path class="str" d="M112 50V-900"/><path d="M66 64h92M112 48v32" stroke="#7C3F12" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="64" r="5" fill="#C0692B"/><g class="leg l" style="transform-origin:102px 236px"><path d="M102 236l-5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="94" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><g class="leg r" style="transform-origin:122px 236px"><path d="M122 236l5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="130" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><path d="M90 240v-26a22 22 0 0 1 44 0v26z" fill="#008EF8" stroke="#F7F0DF" stroke-width="3"/><path d="M98 234v-18a14 14 0 0 1 28 0v18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".85"/><g class="arm l" style="transform-origin:92px 200px"><path d="M92 200L84 228" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="228" r="6.5" fill="#FFBB00" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M84 228L72 64"/></g><g class="arm r" style="transform-origin:132px 200px"><path d="M132 200L146 166" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="146" cy="166" r="6.5" fill="#FFBB00" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M146 166L152 64"/><svg x="124" y="126" width="44" height="44"><use href="#bhapa"/></svg></g><path class="str" d="M112 150V80"/><path class="str" d="M94 214L82 64M130 214L142 64"/><circle cx="112" cy="170" r="21" fill="#FFBB00" stroke="#F7F0DF" stroke-width="3"/><circle cx="105" cy="168" r="2.6" fill="#1B2A4E"/><circle cx="119" cy="168" r="2.6" fill="#1B2A4E"/><path d="M106 177q6 5 12 0" fill="none" stroke="#1B2A4E" stroke-width="2.2" stroke-linecap="round"/><circle cx="100" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/><circle cx="124" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/></g><g class="pup b" style="transform-origin:288px 58px"><path class="str" d="M288 50V-900"/><path d="M242 64h92M288 48v32" stroke="#7C3F12" stroke-width="7" stroke-linecap="round"/><circle cx="288" cy="64" r="5" fill="#C0692B"/><g class="leg l" style="transform-origin:278px 236px"><path d="M278 236l-5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="270" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><g class="leg r" style="transform-origin:298px 236px"><path d="M298 236l5 30" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><ellipse cx="306" cy="269" rx="8" ry="5" fill="#1B2A4E" stroke="#F7F0DF" stroke-width="2"/></g><path d="M266 240v-26a22 22 0 0 1 44 0v26z" fill="#FFBB00" stroke="#F7F0DF" stroke-width="3"/><path d="M274 234v-18a14 14 0 0 1 28 0v18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity=".85"/><g class="arm l" style="transform-origin:268px 200px"><path d="M268 200L254 160" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="254" cy="160" r="6.5" fill="#22B82B" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M254 160L248 64"/></g><g class="arm r" style="transform-origin:308px 200px"><path d="M308 200L318 228" stroke="#F7F0DF" stroke-width="5" stroke-linecap="round"/><circle cx="318" cy="228" r="6.5" fill="#22B82B" stroke="#F7F0DF" stroke-width="2.5"/><path class="str" d="M318 228L328 64"/></g><path class="str" d="M288 150V80"/><path class="str" d="M270 214L258 64M306 214L318 64"/><circle cx="288" cy="170" r="21" fill="#22B82B" stroke="#F7F0DF" stroke-width="3"/><circle cx="281" cy="168" r="2.6" fill="#1B2A4E"/><circle cx="295" cy="168" r="2.6" fill="#1B2A4E"/><path d="M282 177q6 5 12 0" fill="none" stroke="#1B2A4E" stroke-width="2.2" stroke-linecap="round"/><circle cx="276" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/><circle cx="300" cy="176" r="3.2" fill="#ff7a6b" opacity=".7"/></g></svg>
 <span class="sign"><img id="coverlogo" width="2028" height="516" alt="HDNB, Human Development Network Bangladesh"><span lang="bn">স্বাগতম</span><strong>পিঠা উৎসব</strong></span>
@@ -335,6 +325,77 @@ footer img{display:block;width:190px;height:auto}
 </button>
 </dialog>
 <script>if (document.getElementById('cover').showModal) { document.getElementById('cover').showModal(); document.documentElement.classList.add('covered'); }</script>
+<script>
+// The curtain: a cloth of folds that ripples, and rolls up when the cover gets the class "parting"
+(() => {
+  const cover = document.getElementById('cover'), c = document.getElementById('cloth'), g = c.getContext('2d');
+  if (!cover.open || !g) return;
+  const RISE = 1750, WAIT = 300, LEVELS = 120;  // milliseconds, and shades of light on the folds
+  const force = matchMedia('(prefers-reduced-motion: reduce)').matches ? .35 : 1;
+  const floor = cover.querySelector('.floor'), tile = document.createElement('canvas');
+  let W, H, scale, fold, folds, step, rest, start = 0;
+  // One fold of cloth, painted once at every brightness. Row 0 is in shade, the last row in light.
+  const paint = () => {
+    const w = tile.width = Math.ceil(fold * scale), t = tile.getContext('2d'), sheen = t.createLinearGradient(0, 0, w, 0);
+    tile.height = LEVELS * 4;
+    [[0, '#8E0F15'], [.14, '#B5191F'], [.34, '#DC2B2A'], [.5, '#F5534A'], [.64, '#DF2E2C'], [.86, '#B3181E'], [1, '#8E0F15']].forEach(k => sheen.addColorStop(k[0], k[1]));
+    t.fillStyle = sheen; t.fillRect(0, 0, w, tile.height);
+    for (let i = 0; i < LEVELS; i++) {
+      const light = i / (LEVELS - 1) - .62;
+      t.fillStyle = light < 0 ? `rgba(60,0,14,${-light * .85})` : `rgba(255,190,150,${light * .5})`;
+      t.fillRect(0, i * 4, w, 4);
+    }
+  };
+  const size = () => {
+    W = cover.clientWidth; H = cover.clientHeight; scale = Math.min(devicePixelRatio || 1, 2);
+    c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+    fold = Math.max(54, W / 26); folds = Math.ceil(W / fold) + 3; step = Math.max(4, Math.round(H / 150));
+    rest = H - floor.offsetHeight + 12;  // the hem hangs just in front of the stage
+    paint();
+  };
+  const frame = now => {
+    if (!cover.open) return;
+    if (!start && cover.classList.contains('parting')) start = now + WAIT;
+    const t = now / 1000, p = start ? Math.min(1, Math.max(0, (now - start) / RISE)) : 0;
+    const up = p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2, rush = Math.sin(Math.PI * p);
+    const swing = (24 + 22 * rush) * force, lift = up * (rest + 130);
+    // Two waves cross the cloth. They are gentle at the rail and wide at the hem.
+    const wave = (k, y) => Math.sin(k * .52 + y * .0065 - t * 1.7) + .55 * Math.sin(k * .27 - y * .011 + t * 1.15);
+    const x = (k, y) => (k - 1.5) * fold + swing * (.12 + .88 * Math.pow(Math.max(0, y + lift) / rest, 1.3)) * wave(k, y + lift);
+    const hem = k => rest - lift + 6 * force * Math.sin(k * .6 - t * 2.1) - rush * 70 * Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 1.5) * fold / W)));
+    // The hem dips at the front of every fold
+    const edge = raise => {
+      let y = hem(0) - raise; g.lineTo(x(0, y), y);
+      for (let k = 0; k < folds; k++) {
+        const y2 = hem(k + 1) - raise;
+        g.quadraticCurveTo((x(k, y) + x(k + 1, y2)) / 2, (y + y2) / 2 + 15, x(k + 1, y2), y2); y = y2;
+      }
+    };
+    g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, W, H);
+    if (p < 1) {
+      g.save(); g.beginPath(); g.moveTo(-200, -10); edge(0); g.lineTo(W + 200, -10); g.closePath(); g.clip();
+      for (let y = 0, end = Math.min(H, rest - lift + 24); y < end; y += step) {
+        let left = x(0, y);
+        for (let k = 0; k < folds; k++) {
+          const right = x(k + 1, y);
+          if (right > 0 && left < W) {
+            const light = .5 + .5 * Math.sin(k * .52 + (y + lift) * .0065 - t * 1.7 + 1.3);
+            g.drawImage(tile, 0, Math.round(light * (LEVELS - 1)) * 4 + 1, tile.width, 2, left, y, right - left + .7, step + .7);
+          }
+          left = right;
+        }
+      }
+      // Trim: a stitched line and a gold band along the hem
+      g.lineCap = 'round'; g.strokeStyle = '#FFBB00';
+      g.lineWidth = 4; g.setLineDash([11, 9]); g.beginPath(); edge(30); g.stroke();
+      g.lineWidth = 9; g.setLineDash([]); g.beginPath(); edge(3.5); g.stroke();
+      g.restore();
+    }
+    requestAnimationFrame(frame);
+  };
+  size(); addEventListener('resize', size); requestAnimationFrame(frame);
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <pattern id="kb" width="60" height="30" patternUnits="userSpaceOnUse"><g fill="none" stroke-width="2.6" stroke-dasharray="5 3"><path d="M0 15 15 3 30 15 15 27Z" stroke="#ED2929"/><path d="M30 15 45 3 60 15 45 27Z" stroke="#FFBB00"/></g><circle cx="15" cy="15" r="3.6" fill="#22B82B"/><circle cx="45" cy="15" r="3.6" fill="#008EF8"/></pattern>
@@ -585,22 +646,22 @@ $('gather').addEventListener('click', () => {
 
 document.querySelector('.map').href = MAP;
 
-// The curtain gives browsers the tap they need before they allow sound. If sound is already allowed, it opens by itself.
+// Only the visitor opens the curtain: a tap or click anywhere on it, or Enter, Space or Escape. The music starts with it.
 const cover = $('cover');
 function part() {
   if (!cover.open || cover.classList.contains('parting')) return;
   cover.classList.add('parting');
   document.documentElement.classList.remove('covered');
-  setTimeout(() => cover.close(), root.classList.contains('js') ? 2100 : 0);
+  setTimeout(() => cover.close(), root.classList.contains('js') ? 2150 : 0);
 }
-$('open').addEventListener('click', part);
+$('open').addEventListener('click', () => { part(); play(); });
 cover.addEventListener('cancel', e => { e.preventDefault(); part(); });
 cover.addEventListener('close', () => document.documentElement.classList.remove('covered'));
-// Music loops from when the page opens, or from the first tap or key press
+// Music loops from when the curtain opens, or else from the first tap or key press after that
 const song = $('song'), music = $('music'), starts = ['click', 'keydown'];
 const opened = () => starts.forEach(k => removeEventListener(k, first, true));
-const play = () => song.play().then(() => { opened(); part(); }, () => {});
-function first(e) { if (!music.contains(e.target)) play(); }
+const play = () => song.play().then(opened, () => {});
+function first(e) { if (!cover.open && !music.contains(e.target)) play(); }
 starts.forEach(k => addEventListener(k, first, true));
 const show = () => {
   const on = !song.paused && !song.ended, label = on ? 'গান থামান' : 'গান চালান';
@@ -613,7 +674,7 @@ let resume = false;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { resume = !song.paused; song.pause(); } else if (resume) play();
 });
-play();
+if (!cover.open) play();  // very old browsers show no curtain
 }
 </script>
 </body>
